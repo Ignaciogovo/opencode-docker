@@ -1,0 +1,15 @@
+# Datos persistentes
+container-data/
+
+# Proyectos del usuario
+projects/
+
+# Archivos temporales
+*.log
+*.tmp
+
+# VSCode
+.vscode/
+
+# Sistema
+.DS_Store

@@ -1,0 +1,80 @@
+info:
+https://www.reddit.com/r/opencodeCLI/comments/1r08c11/running_opencode_on_docker_safe_and_working/?tl=es-es
+
+https://github.com/glennvdv/opencode-dockerized
+
+/// estructura de opencode:
+opencode-docker/
+│
+├── Dockerfile
+├── build.sh
+├── run.sh
+│
+├── container-data/
+└── projects/
+    ├── project1/
+    └── project2/
+
+
+
+
+### Pasos de instalación:
+Ejecuta 'chmod +x build.sh run.sh' para dar permisos.
+
+Ejecuta './build.sh' para crear la imagen.
+
+Ejecuta './run.sh' para iniciar el entorno.
+
+
+
+#Como añadir una skill global (para todos los proyectos):
+
+Ruta dentro del contenedor:
+~/.config/opencode/skill/
+
+En este proyecto corresponde a:
+container-data/config/skill/
+
+Crear carpeta si no existe:
+
+mkdir -p container-data/config/skill
+
+Estructura:
+
+container-data/config/skill/
+└── nombre-skill/
+    └── SKILL.md
+
+Instalar desde github:
+
+cd container-data/config/skill
+git clone https://github.com/usuario/repositorio-skill.git nombre-skill
+
+Todas las skills aquí estarán disponibles para todos los proyectos.
+
+
+
+#Como añadir una skill a un proyecto individual:
+
+Ruta dentro del proyecto:
+
+.opencode/skill/
+
+Ejemplo:
+
+projects/project1/.opencode/skill/nombre-skill/SKILL.md
+
+Crear estructura:
+
+mkdir -p projects/project1/.opencode/skill
+
+
+
+Ejemplo mínimo de skill (SKILL.md):
+
+# Python Data Analysis Skill
+
+- Prefer pandas or polars
+- Avoid loops, use vectorized operations
+- Use pathlib instead of os.path
+- Use logging instead of print
